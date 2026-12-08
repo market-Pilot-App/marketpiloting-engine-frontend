@@ -352,7 +352,10 @@ function SettingsPageInner() {
     }
     if (fbParam === "error") {
       const reason = searchParams.get("reason") || "";
-      setFbError(reason || "Facebook connection failed. Please try again.");
+      const friendlyError = reason === "no_page_found"
+        ? "You're logged in but no Facebook Page was found on your account. Make sure you have a Facebook Page (not just a personal profile) and select it when Facebook asks which pages to give access to. Then try connecting again."
+        : reason || "Facebook connection failed. Please try again.";
+      setFbError(friendlyError);
       setShow((s) => ({ ...s, facebook: true }));
       window.history.replaceState({}, "", "/settings");
     }
